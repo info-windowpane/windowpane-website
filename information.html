@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Information - Windowpane</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 20px;
+    background: white;
+    border-bottom: 1px solid #eee;
+  }
+
+  .top-bar .title {
+    font-family: 'Baskerville', serif;
+    font-weight: 600; 
+    letter-spacing: 20px;
+    font-size: 1rem; 
+    color: black;
+  }
+
+  .top-bar .info-link,
+  .top-bar .previous-link {
+    margin-left: 40px; 
+    font-family: Arial, sans-serif;
+    font-size: 0.70rem;
+    color: black;
+  }
+
+  .top-bar a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .content-wrapper {
+    padding: 20px 40px 20px 355px;
+    flex: 1;
+  }
+  .content-wrapper h1 {
+    font-family: 'Baskerville', serif;
+    font-weight: 400;
+  }
+  .content-wrapper p {
+    font-size: 0.70rem;
+    line-height: 1.5;
+    max-width: 700px;
+  }
+  .content-wrapper .description-start {
+    margin-top: 4em;
+  }
+  .content-wrapper .subtitle {
+    font-style: italic;
+    margin-top: 2.5em;
+    margin-bottom: 0;
+  }
+  .info-image {
+    display: block;
+    margin-top: 30px;
+    max-width: 700px;
+    width: 100%;
+    height: auto;
+  }
+  .content-wrapper .contact-info {
+    margin-top: 2.5em;
+  }
+
+  @media (max-width: 768px) {
+    .top-bar .title {
+      letter-spacing: 10px;
+    }
+    .top-bar .info-link,
+    .top-bar .previous-link {
+      margin-left: 20px;
+    }
+    .content-wrapper {
+      padding: 20px 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="title">windowpane</a>
+  <a href="information.html" class="info-link">Information</a>
+  <a href="projects.html" class="previous-link">Projects</a>
+</div>
+
+<div class="content-wrapper">
+    <p class="subtitle">Now Showing</p>
+<p>AT LAST, THE ROBOT FLIES (WINDOWPANE) Ten Books: Shisi Huang and Sixuan Tong <br>1st December — 31st December 2026</p>
+  <p class="description-start">Windowpane is a gallery of postcards, and publisher of artistic and literary postcard editions.</p>
+  <p>Each collaborator is invited to work with the format of twenty postcards. These are first presented as a window display, then expanded into to a boxed postcard or publication edition. Display and production postcards are posted on to friends, family, collaborators, in order to spark new connections and projects.</p>
+ 
+
+  <img src="posterimages/windowpaneinfo.jpg" alt="A grid of postcards on a window" class="info-image">
+  <p>Pictured: Light Leaks, summer 2025 exhibition</p>
+  <p class="contact-info">Contact — Inez de Rijke <br> info.windowpane[at]gmail.com</p>
+  <p>Viewing by appointment only</p>
+</div>
+
+</body>
+</html>

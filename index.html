@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Windowpane</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 20px;
+    background: white;
+  }
+
+  .top-bar .title {
+    font-family: 'Baskerville', serif;
+    font-weight: 600; 
+    letter-spacing: 20px;
+    font-size: 1rem; 
+    color: black;
+  }
+
+  .top-bar .info-link,
+  .top-bar .previous-link {
+    margin-left: 40px; 
+    font-family: Arial, sans-serif;
+    font-size: 0.70rem;
+    color: black;
+  }
+
+  .top-bar a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .grid-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 5px; 
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, auto);
+    width: 100%;
+    max-height: auto;
+    gap: 5px;
+    background: white;
+  }
+
+  .cell {
+    overflow: hidden;
+    background: white;
+  }
+
+  .cell img {
+    cursor: pointer;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 768 / 540;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .top-bar .title {
+      letter-spacing: 10px;
+    }
+    .top-bar .info-link,
+    .top-bar .previous-link {
+      margin-left: 20px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="title">windowpane</a>
+  <a href="information.html" class="info-link">Information</a>
+  <a href="projects.html" class="previous-link">Projects</a>
+</div>
+
+<div class="grid-wrapper">
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+  const imageFolder = "projectimages/tenbooks/";
+
+  const imagePairs = [];
+  for (let n = 1; n <= 20; n++) {
+    imagePairs.push({
+      first: imageFolder + "tenbooks-1-" + n + ".jpg",
+      partner: imageFolder + "tenbooks-2-" + String(n).padStart(2, "0") + ".jpg"
+    });
+  }
+
+  function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  const grid = document.getElementById("grid");
+
+  shuffle([...imagePairs]).forEach(pair => {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+
+    const img = document.createElement("img");
+    img.src = pair.first;
+    let showingFirst = true;
+
+    new Image().src = pair.partner;
+
+    img.onclick = function() {
+      showingFirst = !showingFirst;
+      img.src = showingFirst ? pair.first : pair.partner;
+    };
+
+    cell.appendChild(img);
+    grid.appendChild(cell);
+  });
+</script>
+
+</body>
+
+</html>
